@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;
+  background:#070910;
+  color:#eaeaf0;
+  overflow:hidden;
+}
+
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+}
+.screen.active{display:flex}
+
+h1{font-weight:500;letter-spacing:.5px}
+p{max-width:720px;line-height:1.7;font-size:18px;opacity:.9}
+
+button{
+  margin-top:28px;
+  padding:14px 34px;
+  font-size:18px;
+  border-radius:30px;
+  border:1px solid #ffffff33;
+  background:#ffffff10;
+  color:#fff;
+  backdrop-filter:blur(6px);
+  cursor:pointer;
+}
+
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.star{
+  position:fixed;
+  width:2px;height:2px;
+  background:#fff;
+  opacity:.4;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 музыка -->
+<audio id="music" preload="auto" playsinline>
+  <source src="https://raw.githubusercontent.com/cernysevegor1-pixel/valentinka1-/main/PHARAOH_-_Rodnaya_Dusha_79161758%20(1).mp3" type="audio/mpeg">
+</audio>
+
+<div id="a" class="screen active fade">
+  <h1>Привет</h1>
+  <p>
+    Я сделал это место просто так.<br>
+    Без повода. Без даты.  
+    Просто потому что ты есть.
+  </p>
+  <button onclick="start()">включить звук</button>
+</div>
+
+<div id="b" class="screen fade">
+  <p>
+    Иногда хочется остановить всё вокруг  
+    и оставить только тишину, мысли  
+    и одного человека.
+  </p>
+  <button onclick="go('c')">дальше</button>
+</div>
+
+<div id="c" class="screen fade">
+  <p>
+    Я часто представляю лето.  
+    Дорогу. Встречу.  
+    И момент, когда расстояние перестаёт существовать.
+  </p>
+  <button onclick="go('d')">дальше</button>
+</div>
+
+<div id="d" class="screen fade">
+  <p>
+    Если честно —  
+    ты мой самый тёплый дом.  
+    Даже когда мы далеко.
+  </p>
+  <button onclick="go('e')">ещё</button>
+</div>
+
+<div id="e" class="screen fade">
+  <h1>🐈‍⬛</h1>
+  <p>
+    Я жду тебя.  
+    И я знаю — мы справимся.
+  </p>
+</div>
+
+<script>
+// stars
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDuration=(6+Math.random()*8)+'s';
+  s.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(s);
+}
+
+// navigation
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// start
+function start(){
+  document.getElementById('music').play().catch(()=>{});
+  go('b');
+}
+</script>
+
+</body>
+</html>
